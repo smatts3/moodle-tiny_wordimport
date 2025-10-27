@@ -49,7 +49,7 @@ moodle_plugin_ci:
     - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" >> ~/.ssh/config
     # Install booktool_wordimport
     - rm -rf moodle-plugin-ci-plugins/moodle-booktool_wordimport
-    - moodle-plugin-ci add-plugin --branch main ecampbell/moodle-booktool_wordimport
+    - moodle-plugin-ci add-plugin --branch master ecampbell/moodle-booktool_wordimport
     # Install Moodle (ommit the --moodle argument if not needed)
     - cd $CI_PROJECT_DIR
     - moodle-plugin-ci install --moodle=$MOODLE_DIR --db-type=pgsql --db-host=postgres # -vvv
