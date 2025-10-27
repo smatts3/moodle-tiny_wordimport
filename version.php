@@ -31,4 +31,4 @@ $plugin->version      = 2025043000;
 $plugin->requires     = 2022112803; // Requires Moodle 4.1.3 or higher.
 $plugin->dependencies = ['booktool_wordimport' => 2025042300];
 $plugin->maturity     = MATURITY_STABLE;
-$plugin->supports     = [401, 501];
+$plugin->supports     = [501, 501];
