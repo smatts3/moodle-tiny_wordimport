@@ -29,7 +29,7 @@ jobs:
       MOODLE_START_BEHAT_SERVERS: 'NO'
       MOODLE_BEHAT_SELENIUM_IMAGE: 'selenium'
       MOODLE_BEHAT_WDHOST: "http://selenium:4444/wd/hub"
-      NVM_VERSION: 'v0.40.1'
+      NVM_VERSION: 'v0.40.3'
 
     steps:
       - name: Check out repository code

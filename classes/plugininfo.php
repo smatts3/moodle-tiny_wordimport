@@ -110,7 +110,6 @@ class plugininfo extends plugin implements plugin_with_configuration, plugin_wit
         $filepicker->client_id = uniqid();
         $filepicker->env = 'editor';
         return [
-            'heading1StyleLevel' => get_config('tiny_wordimport', 'heading1stylelevel'),
             'wordFilePickerOption' => $filepicker,
         ];
     }
