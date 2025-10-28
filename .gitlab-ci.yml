@@ -14,7 +14,7 @@ moodle_plugin_ci:
     MOODLE_START_BEHAT_SERVERS: "NO"
     NODE_VERSION: "v20.16.0"
     COMPOSER_CACHE_DIR: "$CI_PROJECT_DIR/.composer/cache"
-    MOODLE_REPO: "https://gitlab-ci-token:${GROUP_READ_ONLY_TOKEN}@gitlab.uni-graz.at/715-scrum1/grp_moodle/moodle.git"
+    MOODLE_REPO: "https://gitlab-ci-token:${MOODLE_READ_ONLY}@gitlab.uni-graz.at/715-scrum1/grp_moodle/moodle.git"
     NVM_VERSION: "v0.40.3"
   cache:
     paths:
