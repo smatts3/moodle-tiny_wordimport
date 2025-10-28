@@ -39,8 +39,6 @@ moodle_plugin_ci:
     - chmod u+x ci/bin/moodle-plugin-ci
     - chmod u+x ci/bin/*
     - umask u+x
-    # This should be replaced with a proper known_hosts (see https://docs.gitlab.com/ee/ci/ssh_keys/)
-    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" >> ~/.ssh/config
     # Install booktool_wordimport
     - rm -rf moodle-plugin-ci-plugins/moodle-booktool_wordimport
     - moodle-plugin-ci add-plugin --branch master ecampbell/moodle-booktool_wordimport
