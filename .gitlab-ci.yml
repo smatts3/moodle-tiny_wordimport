@@ -50,7 +50,7 @@ moodle_plugin_ci:
     - cd $MOODLE_DIR
     - composer install
     - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
-    - php admin/tool/behat/cli/init.php --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
+    - php $BEHAT_INIT_FILE --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
   script:
     # Documentation for each step: https://moodlehq.github.io/moodle-plugin-ci/Help.html
     - moodle-plugin-ci phplint
@@ -73,6 +73,7 @@ moodle_plugin_ci:
 
   parallel:
     matrix:
-      - MOODLE_BRANCH: [MOODLE_501_STABLE]
+      - MOODLE_BRANCH: ["MOODLE_501_STABLE"]
+        BEHAT_INIT_FILE: ["public/admin/tool/behat/cli/init.php"]
         MOODLE_PHP_IMAGE: ["moodlehq/moodle-php-apache:8.4"]
         POSTGRES_IMAGE: ["postgres:18-alpine"]
