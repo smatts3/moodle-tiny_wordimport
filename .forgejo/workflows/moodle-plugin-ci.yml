@@ -74,7 +74,9 @@ jobs:
           } >>"$FORGEJO_ENV"
 
       - name: Install moodle-plugin-ci
-        run: moodle-plugin-ci install --plugin ./plugin --db-type=pgsql --db-host=pgsql
+        run: |
+          moodle-plugin-ci add-plugin --clone https://github.com/ecampbell/moodle-booktool_wordimport --branch master
+          moodle-plugin-ci install --plugin ./plugin --db-type=pgsql --db-host=pgsql
         env:
           COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.OAUTH_TOKEN_GITHUB }}"}}'
           GITHUB_TOKEN: ${{ secrets.OAUTH_TOKEN_GITHUB }}
