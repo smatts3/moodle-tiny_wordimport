@@ -25,9 +25,9 @@
 
 namespace tiny_wordimport;
 
-defined('MOODLE_INTERNAL') || die();
+\defined('MOODLE_INTERNAL') || die();
 
-require_once($CFG->dirroot . '/public/repository/lib.php');
+require_once($CFG->dirroot . '/repository/lib.php');
 
 use context;
 use editor_tiny\editor;
