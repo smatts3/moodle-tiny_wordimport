@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+SPDX-License-Identifier: CC0-1.0 -->
+
 # moodle-tiny_wordimport
 This plugin allows for importing Microsoft Word Files (.docx) to Moodle within the new TinyMCE editor.
 

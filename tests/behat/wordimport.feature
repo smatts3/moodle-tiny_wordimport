@@ -1,4 +1,9 @@
+
+# SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 @editor @editor_tiny @tiny @tiny_wordimport
+
 Feature: Tiny editor admin settings for wordimport plugin
   To be able to actually import word documents in the editor, the capability must be given.
 

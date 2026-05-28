@@ -17,6 +17,9 @@
 /**
  * TinyMCE WordImport external API for filtering the wordimport.
  *
+ * SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
  * @package    tiny_wordimport
  * @copyright  2023 André Menrath <andre.menrath@uni-graz.at>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

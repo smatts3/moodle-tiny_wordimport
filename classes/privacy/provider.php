@@ -19,6 +19,9 @@ namespace tiny_wordimport\privacy;
 /**
  * Privacy API implementation for the Microsoft Word File Import (TinyMCE) plugin.
  *
+ * SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
  * @package     tiny_wordimport
  * @category    privacy
  * @copyright   2024 University of Graz

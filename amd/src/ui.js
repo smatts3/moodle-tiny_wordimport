@@ -16,6 +16,9 @@
 /**
  * Tiny tiny_wordimport for Moodle.
  *
+ * SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
  * @module      tiny_wordimport/ui
  * @copyright   2023 University of Graz
  * @author      André Menrath <andre.menrath@uni-graz.at>
@@ -25,7 +28,7 @@
 const NOTIFICATION_TIMEOUT_INDEFINITE = -1;
 
 /**
- * Opens a builtin notification within the TinyMCE 6 editor
+ * Opens a builtin notification within the TinyMCE 6 editor.
  *
  * @param {tinyMCE} editor The editor instance to fetch the value for
  * @returns {void}

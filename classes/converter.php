@@ -19,6 +19,9 @@
  *
  * This if forked from atto_wordimport.
  *
+ * SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
  * @package    tiny_wordimport
  * @copyright  2015 Eoin Campbell
  *             2023 André Menrath <andre.menrath@uni-graz.at>

@@ -17,6 +17,9 @@
 /**
  * Plugin for Microsoft Word File Import drop down menu in TinyMCE 6.
  *
+ * SPDX-FileCopyrightText: 2026 University of Graz <andre.menrath@uni-graz.at>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
  * @package   tiny_wordimport
  * @copyright 2024 Luca Bösch <luca.boesch@bfh.ch>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
