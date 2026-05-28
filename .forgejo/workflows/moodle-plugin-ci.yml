@@ -23,15 +23,13 @@ jobs:
 
     strategy:
       fail-fast: false
+      # The full matrix runs on only GitLab to save resources, see .gitlab-ci.yml.
       matrix:
         include:
           - moodle-branch: 'MOODLE_405_STABLE'
             php: '8.1'
             webserver-root: 'moodle'
-          - moodle-branch: 'MOODLE_500_STABLE'
-            php: '8.3'
-            webserver-root: 'moodle'
-          - moodle-branch: 'MOODLE_501_STABLE'
+          - moodle-branch: 'MOODLE_502_STABLE'
             php: '8.4'
             webserver-root: 'moodle/public'
 

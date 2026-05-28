@@ -10,24 +10,56 @@ reuse:
 
 moodle_plugin_ci:
   stage: test
+
   image: $MOODLE_PHP_IMAGE
+
+  parallel:
+    matrix:
+      - MOODLE_BRANCH: ["MOODLE_502_STABLE"]
+        MOODLE_PHP_IMAGE: ["moodlehq/moodle-php-apache:8.4"]
+        POSTGRES_IMAGE: ["postgres:18-alpine"]
+        MOODLE_DIR: "/var/www/html"
+        MOODLE_DIR_PUBLIC: "/var/www/html/public"
+
+      - MOODLE_BRANCH: ["MOODLE_501_STABLE"]
+        MOODLE_PHP_IMAGE: ["moodlehq/moodle-php-apache:8.3"]
+        POSTGRES_IMAGE: ["postgres:18-alpine"]
+        MOODLE_DIR: "/var/www/html"
+        MOODLE_DIR_PUBLIC: "/var/www/html/public"
+
+      - MOODLE_BRANCH: ["MOODLE_500_STABLE"]
+        MOODLE_PHP_IMAGE: ["moodlehq/moodle-php-apache:8.2"]
+        POSTGRES_IMAGE: ["postgres:17-alpine"]
+        MOODLE_DIR: "/var/www/html"
+        MOODLE_DIR_PUBLIC: "/var/www/html"
+
+      - MOODLE_BRANCH: ["MOODLE_405_STABLE"]
+        MOODLE_PHP_IMAGE: ["moodlehq/moodle-php-apache:8.1"]
+        POSTGRES_IMAGE: ["postgres:17-alpine"]
+        MOODLE_DIR: "/var/www/html"
+        MOODLE_DIR_PUBLIC: "/var/www/html"
+
   services:
-    - $POSTGRES_IMAGE
     - name: selenium/standalone-chrome:4
-      alias: selenium-standalone-chrome
+      alias: selenium
+    - name: $POSTGRES_IMAGE
+      alias: db
+
   variables:
     DB: "pgsql"
     POSTGRES_HOST_AUTH_METHOD: trust
-    MOODLE_DIR: "/var/www/html/moodle"
-    MOODLE_BEHAT_WDHOST: "http://selenium-standalone-chrome:4444/wd/hub"
+    MOODLE_BEHAT_WDHOST: "http://selenium:4444/wd/hub"
     MOODLE_START_BEHAT_SERVERS: "NO"
-    NODE_VERSION: "v22.21.0"
-    COMPOSER_CACHE_DIR: "$CI_PROJECT_DIR/.composer/cache"
+    NODE_VERSION: "v22.22.3"
+    COMPOSER_CACHE_DIR: "$CI_PROJECT_DIR/.cache/composer"
+    NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.cache/npm"
     MOODLE_REPO: "https://gitlab-ci-token:${MOODLE_READ_ONLY}@gitlab.uni-graz.at/715-scrum1/grp_moodle/moodle.git"
-    NVM_VERSION: "v0.40.3"
+    NVM_VERSION: "v0.40.4"
+
   cache:
     paths:
-      - .composer/cache
+      - .cache
+
   before_script:
     # Update packages and install mysql-client.
     - apt update && apt install -y postgresql-client postgresql-client-common
@@ -38,26 +70,20 @@ moodle_plugin_ci:
     # Install composer.
     - curl -sS https://getcomposer.org/installer | php
     - mv composer.phar /usr/local/bin/composer
-    # Setup Behat.
+    # Configure Behat, the webserver will run directly on the job-container on port 8000.
     - export IPADDRESS=`grep "$HOSTNAME$" /etc/hosts | awk '{print $1}'`
     - export MOODLE_BEHAT_WWWROOT="http://$IPADDRESS:8000"
     # Install Moodle CI plugin.
-    - cd $CI_PROJECT_DIR/.. && rm -rf ci
-    - composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
-    - export PATH="$(cd ci/bin; pwd):$(cd ci/vendor/bin; pwd):$PATH"
-    - chmod u+x ci/bin/moodle-plugin-ci
-    - chmod u+x ci/bin/*
+    - composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci /opt/mci ^4
+    - export PATH="$(cd /opt/mci/bin; pwd):$(cd /opt/mci/vendor/bin; pwd):$PATH"
+    - chmod u+x /opt/mci/bin/moodle-plugin-ci
+    - chmod u+x /opt/mci/bin/*
     - umask u+x
-    # Install booktool_wordimport
-    - rm -rf moodle-plugin-ci-plugins/moodle-booktool_wordimport
-    - moodle-plugin-ci add-plugin --branch master ecampbell/moodle-booktool_wordimport
-    # Install Moodle (ommit the --moodle argument if not needed)
-    - cd $CI_PROJECT_DIR
-    - moodle-plugin-ci install --moodle=$MOODLE_DIR --db-type=pgsql --db-host=postgres # -vvv
-    - cd $MOODLE_DIR
-    - composer install
-    - php -S $IPADDRESS:8000 -t $MOODLE_DIR > /dev/null 2>&1 &
-    - php $BEHAT_INIT_FILE --add-core-features-to-theme --parallel=1 --optimize-runs=@local_ffhs_exam_toolbox
+    # Install Moodle.
+    - moodle-plugin-ci install --moodle=$MOODLE_DIR --db-type=pgsql --db-host=db
+    # Start webserver for behat tests.
+    - php -S $IPADDRESS:8000 -t $MOODLE_DIR_PUBLIC > /dev/null 2>&1 &
+
   script:
     # Documentation for each step: https://moodlehq.github.io/moodle-plugin-ci/Help.html
     - moodle-plugin-ci phplint
@@ -77,10 +103,3 @@ moodle_plugin_ci:
     paths:
       - $CI_PROJECT_DIR/moodledata/behat_dump/*
     expire_in: 1 week
-
-  parallel:
-    matrix:
-      - MOODLE_BRANCH: ["MOODLE_501_STABLE"]
-        BEHAT_INIT_FILE: ["public/admin/tool/behat/cli/init.php"]
-        MOODLE_PHP_IMAGE: ["moodlehq/moodle-php-apache:8.4"]
-        POSTGRES_IMAGE: ["postgres:18-alpine"]

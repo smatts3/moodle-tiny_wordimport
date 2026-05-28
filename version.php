@@ -29,9 +29,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component    = 'tiny_wordimport';
-$plugin->release      = '1.1.5';
+$plugin->release      = '1.1.6';
 $plugin->version      = 2026050600;
-$plugin->requires     = 2024100710; // Requires Moodle 4.4.3 or higher.
+$plugin->requires     = 2024100711; // Requires Moodle 4.5.1 or higher.
 $plugin->dependencies = ['booktool_wordimport' => 2025042300];
 $plugin->maturity     = MATURITY_STABLE;
-$plugin->supports     = [405, 501];
+$plugin->supports     = [405, 502];
